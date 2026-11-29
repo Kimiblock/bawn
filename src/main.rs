@@ -24,6 +24,11 @@ fn main() -> ExitCode {
 		config.system.device_allow.push("dgpu".to_string());
 		config.system.uclamp_max = 100;
 	}
+	if options.camera {
+		config.system.device_allow.push(
+			"camera".to_string()
+		);
+	};
 	if options.x11 {
 		config.privacy.x11_compat = true;
 	}
@@ -64,6 +69,7 @@ fn cmdline_dispatcher(args: std::env::Args) -> types::CmdOptions {
 		x11:		false,
 		lockdown:	true,
 		kvm:		false,
+		camera:		false,
 	};
 
 	for (idx, argument) in args.enumerate() {
@@ -88,6 +94,9 @@ fn cmdline_dispatcher(args: std::env::Args) -> types::CmdOptions {
 					}
 					"-k" | "--kvm" => {
 						ret.kvm = true;
+					}
+					"-c" | "--camera" => {
+						ret.camera = true;
 					}
 					_ => {
 						println!(
@@ -117,6 +126,7 @@ fn help() {
 	println!("		--x11 / -x: Enable access to X11 on Wayland");
 	println!("		--no-lockdown / -n: Disable lockdown mode");
 	println!("		-k / --kvm: Enable access to kernel virtual machine");
+	println!("		-c / --camera: Enable access to the camera");
 	println!("	All arguments must be valid UTF-8 characters, additional restrictions");
 	println!("		apply for sandbox name");
 }

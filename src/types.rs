@@ -14,6 +14,7 @@ pub struct CmdOptions {
 	pub x11:			bool,
 	pub lockdown:			bool,
 	pub kvm:			bool,
+	pub camera:			bool,
 }
 
 pub enum Action {
